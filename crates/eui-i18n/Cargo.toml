@@ -1,0 +1,13 @@
+[package]
+name = "eui-i18n"
+description = "Localisation: UI.txt/client.txt loader and translation lookup (port of languages.ahk)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+

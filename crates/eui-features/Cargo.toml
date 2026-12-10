@@ -1,0 +1,20 @@
+[package]
+name = "eui-features"
+description = "Feature modules (one per Exile-UI feature)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+eui-core = { workspace = true }
+eui-i18n = { workspace = true }
+eui-gamedata = { workspace = true }
+eui-platform = { workspace = true }
+eui-capture = { workspace = true }
+eui-overlay = { workspace = true }
+eui-ui = { workspace = true }
+eui-vision = { workspace = true }

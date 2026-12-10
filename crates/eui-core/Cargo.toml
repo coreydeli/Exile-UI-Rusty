@@ -1,0 +1,13 @@
+[package]
+name = "eui-core"
+description = "Core types: game-space geometry, paths, config store, events, Feature trait, hotkey/key-sequence models"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+

@@ -1,0 +1,13 @@
+[package]
+name = "eui-gamedata"
+description = "Pure game-data parsing: Client.txt, item clipboard text, data/** loaders, Steam/Proton discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+eui-i18n = { workspace = true }

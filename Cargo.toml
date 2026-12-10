@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/eui-core",
+    "crates/eui-i18n",
+    "crates/eui-gamedata",
+    "crates/eui-platform",
+    "crates/eui-capture",
+    "crates/eui-overlay",
+    "crates/eui-ui",
+    "crates/eui-vision",
+    "crates/eui-features",
+    "crates/eui-app",
+    "tools/eui-probe",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/coreydeli/Exile-UI-Rusty"
+publish = false
+
+# Shared dependency versions. Keep alphabetical. Add a line here, then use `dep = { workspace = true }` in the crate.
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+
+# Internal crates
+eui-core = { path = "crates/eui-core" }
+eui-i18n = { path = "crates/eui-i18n" }
+eui-gamedata = { path = "crates/eui-gamedata" }
+eui-platform = { path = "crates/eui-platform" }
+eui-capture = { path = "crates/eui-capture" }
+eui-overlay = { path = "crates/eui-overlay" }
+eui-ui = { path = "crates/eui-ui" }
+eui-vision = { path = "crates/eui-vision" }
+eui-features = { path = "crates/eui-features" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
