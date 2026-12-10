@@ -26,3 +26,6 @@ data/global/leagues*.json
 /target/
 /target-container/
 .codegraph/
+
+# macOS
+.DS_Store
