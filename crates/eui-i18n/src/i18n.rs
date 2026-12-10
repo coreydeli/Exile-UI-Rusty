@@ -133,7 +133,8 @@ impl I18n {
             .chain(self.client.warnings().iter())
     }
 
-    /// `vars.lang[key]`: client overlay first, then UI language. No English fallback.
+    /// `vars.lang[key]`: the raw parts list (client overlay first, then UI language, no English
+    /// fallback), for `Lang_Match` / `Lang_Trim` callers. Empty if the key is unknown.
     pub fn parts(&self, key: &str) -> &[String] {
         self.client
             .get(key)
@@ -235,11 +236,6 @@ impl I18n {
     /// `Lang_Trans(key, index, "", 1)`: translation without a trailing colon.
     pub fn tr_trim_colon(&self, key: &str, index: usize) -> String {
         self.trans(key, index, None, true)
-    }
-
-    /// The raw parts list of `key` for `Lang_Match` / `Lang_Trim` callers (`vars.lang.<key>`).
-    pub fn parts_of(&self, key: &str) -> &[String] {
-        self.parts(key)
     }
 
     /// Port of `Lang_Match(text, vars.lang[key])` with the default `case := 1` (case-sensitive):

@@ -346,7 +346,7 @@ pub fn character_info(
 
     if i18n.matches(line, "log_whois") {
         let name = character?;
-        let whois = i18n.parts_of("log_whois");
+        let whois = i18n.parts("log_whois");
         let first = whois.first()?;
         if !whois_name_matches(line, name, first) {
             return None;
@@ -357,7 +357,7 @@ pub fn character_info(
             None => parse,
         };
         let level = digits_first_run(level_zone).parse::<u32>().ok()?;
-        let class_parts = i18n.parts_of("log_whois_class");
+        let class_parts = i18n.parts("log_whois_class");
         let (cp1, cp2) = (class_parts.first()?, class_parts.get(1)?);
         let (cs, _) = strutil::find_ci(parse, cp1)?;
         let mut class0 = &parse[cs..];
