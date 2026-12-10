@@ -1,0 +1,24 @@
+#+{s}
+^{a}
+^{a}^{c}
+^{a}^{v}
+^{a}^{v}{ENTER}
+^{a}^{v}{Enter}
+^{a}{DEL}{Enter}
+^{c}
+^{f}
+^{v}
+^{v}{Enter}
+{DEL}^{v}
+{DEL}^{v}{Enter}
+{END}
+{ENTER}
+{ENTER}^v{ENTER}
+{ESC down}
+{ESC up}
+{Enter}
+{Enter}^{v}{Enter}
+{LButton}
+{LControl down}
+{LControl up}
+{RButton}
