@@ -10,9 +10,9 @@ Status values: `Ready` · `In progress` · `In review` (PR open) · `Changes req
 | ID | Task | Spec | Depends on | Branch | Status | PR |
 |---|---|---|---|---|---|---|
 | T00 | ADRs, specs, workspace skeleton, dev container | docs/ | — | `Beta` | Merged (direct, architect) | — |
-| T01 | `eui-core` foundation + CI | specs/T01 | — | feature/T01-core-foundation | Ready | |
-| T02 | `eui-i18n` + `eui-gamedata` | specs/T02 | — | feature/T02-i18n-gamedata | Ready | |
-| T03 | Platform X11/Xwayland: tracking, hotkeys, key state, cursor | specs/T03 | T01 | feature/T03-platform-x11 | Ready after T01 | |
+| T01 | `eui-core` foundation + CI | specs/T01 | — | feature/T01-core-foundation | In review | [#1](https://github.com/coreydeli/Exile-UI-Rusty/pull/1) |
+| T02 | `eui-i18n` + `eui-gamedata` | specs/T02 | — | feature/T02-i18n-gamedata | In progress | |
+| T03 | Platform X11/Xwayland: tracking, hotkeys, key state, cursor | specs/T03 | T01 | feature/T03-platform-x11 (stacked on T01) | In progress | |
 | T04 | Overlay host (layer-shell + egui + wgpu) | specs/T04 | T01 | feature/T04-overlay-host | Ready after T01 | |
 | T05 | Injection, clipboard, desktop services, packaging rules | specs/T05 | T01, T03 | feature/T05-injection-clipboard-desktop | | |
 | T06 | UI kit (GUI.ahk port) | specs/T06 | T02, T04 | feature/T06-ui-kit | | |

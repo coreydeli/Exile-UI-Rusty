@@ -37,6 +37,6 @@ scripts/dev.sh bash -c 'EUI_X11_TESTS=1 xvfb-run -a cargo test -p eui-platform -
 
 ## Git (ADR-0012)
 - Branch from the base named in your spec: `feature/T<NN>-<slug>`, `bug/…`, `hotfix/…`, `chore/…`.
-- Conventional Commits. Push your branch. Open a PR **into `Beta`** with `gh pr create --base Beta`
+- Conventional Commits. Push your branch. Open a PR **into `Beta`** with `gh pr create --repo coreydeli/Exile-UI-Rusty --base Beta` (the `--repo` is required: this is a fork, and gh otherwise targets upstream)
   using `.github/pull_request_template.md`. If stacked, say `Stacked on #<n>` in the body.
 - Never merge, never push to `Beta`/`main`, never force-push shared branches.

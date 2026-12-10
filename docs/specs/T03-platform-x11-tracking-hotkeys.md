@@ -26,11 +26,13 @@ pub trait HotkeyBackend: Send + Sync {
     fn set_active(&self, active: bool);
 }
 pub trait CursorTracker: Send + Sync { fn query(&self) -> Option<ScreenPoint>; }
-pub struct X11Config { pub game_match: GameMatch /* regexes from ADR-0005, overridable */, pub cursor_poll_hz: u32 /*20*/ }
+pub struct X11Config { pub game_match: GameMatch /* regexes from ADR-0005, overridable */, pub cursor_poll_hz: u32 /*20*/, pub game_px_per_x11_px: f64 /*1.0*/ }
 ```
 Events emitted (`eui_core::Event::Platform` / `Event::Hotkey`): `GameAppeared`,
-`GameClosed`, `FocusChanged`, `GeometryChanged` (raw X11 rect + RandR monitor; mapping
-to Wayland outputs is completed in T08 via `CoordinateMapper`), `MultipleClients`,
+`GameClosed`, `FocusChanged`, `GeometryChanged(GameGeometry)` (**architect decision
+after T01**: T03 fills `eui_core::geom::GameGeometry` itself. `client` = X11 root rect,
+`output_name` = the RandR monitor name, `game_px_per_x11_px` from `X11Config` (default 1.0).
+T08 refines the scale by pairing with Wayland outputs and re-emits), `MultipleClients`,
 `CursorMoved` (only while focused, deduplicated), and `Hotkey{id, Press|Release}`.
 
 ## Implementation notes
