@@ -5,10 +5,12 @@
 
 pub mod config;
 pub mod geom;
+pub mod keys;
 pub mod logging;
 pub mod paths;
 pub mod util;
 
 pub use config::{ConfigError, ConfigStore, Scope, Settings, StateSection, StateStore};
 pub use geom::{ClientMetrics, GameGeometry, GamePoint, GameRect, OutputInfo, Rect, ScreenPoint, ScreenRect};
+pub use keys::{HotkeySpec, KeyAction, KeyCode, KeySeq, ModMask, MouseButton, key};
 pub use paths::{GameVersion, Paths, PathsError};
