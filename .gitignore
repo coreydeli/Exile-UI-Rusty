@@ -29,3 +29,6 @@ data/global/leagues*.json
 
 # macOS
 .DS_Store
+
+# Claude Code local state (agent worktrees, settings)
+.claude/
