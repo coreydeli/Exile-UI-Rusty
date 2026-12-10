@@ -137,7 +137,9 @@ pub fn parse_line_with(
     if raw.contains("Generating level ") {
         return parse_area_generated(&view, version, ctx);
     }
-    if (raw.contains(" connected to ") && raw.contains(".login.")) || raw.contains("*****") {
+    if (strutil::contains(raw, " connected to ", false) && strutil::contains(raw, ".login.", false))
+        || raw.contains("*****")
+    {
         return Some(LogEvent::Login);
     }
     if !version.is_poe2()
