@@ -35,6 +35,13 @@ pub struct GameSpace { /* game px → egui points conversion */ }
 impl GameSpace { pub fn to_pos(&self, p: GamePoint) -> egui::Pos2; pub fn to_rect(&self, r: GameRect) -> egui::Rect; pub fn from_pos(&self, p: egui::Pos2) -> GamePoint; pub fn game_size(&self) -> egui::Vec2; }
 ```
 
+## Integration with T01 (architect decision after T01)
+`eui-core` type-erases UI: `UiPanel.draw` / `SettingsPage.body` are `Arc<dyn Any + Send + Sync>`
+and are recovered with `UiPanel::draw_as::<T>()`. **`eui-overlay` defines the concrete type**:
+`pub type DrawFn = Arc<dyn Fn(&egui::Context, &GameSpace) + Send + Sync>;`. Implement
+core's `UiSink` for `UiRegistry`, so the core loop's panels flow into the registry
+(`draw_as::<DrawFn>()`. A wrong type is logged and skipped).
+
 ## Implementation notes
 1. **Wayland**: `smithay-client-toolkit` (sctk) with `LayerShell`, `CompositorState`,
    `OutputState` (wl_output v4 names + xdg-output), `SeatState` (pointer + keyboard),
