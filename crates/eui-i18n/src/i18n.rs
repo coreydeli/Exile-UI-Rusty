@@ -248,6 +248,15 @@ impl I18n {
         Self::matches_parts(text, self.parts(key), true)
     }
 
+    /// `true` if **any** part of `key` occurs in `text` (case-sensitive `InStr`).
+    ///
+    /// Keys that list alternatives (`log_delirium`, `log_betrayal`, `log_infamous`, ...) are matched
+    /// this way by the notification code (`For index, line in vars.lang["log_" type]`), unlike
+    /// [`I18n::matches`], which needs every part (patterns such as `You have killed # monsters`).
+    pub fn matches_any(&self, text: &str, key: &str) -> bool {
+        self.parts(key).iter().any(|p| strutil::contains(text, p, true))
+    }
+
     /// Like [`I18n::matches`] with an explicit case-sensitivity switch (`Lang_Match(..., case)`).
     pub fn matches_case(&self, text: &str, key: &str, case_sensitive: bool) -> bool {
         Self::matches_parts(text, self.parts(key), case_sensitive)
@@ -343,6 +352,20 @@ mod tests {
         assert!(i.matches_case("You have killed 17 Monsters", "log_killed", false));
         assert!(!i.matches("nothing", "log_killed"));
         assert!(!i.matches("anything", "no_such_key"));
+    }
+
+    #[test]
+    fn matches_any_accepts_alternatives() {
+        let i = I18n::from_files(
+            lf("log_delirium = \"Strange Voice:\"\nlog_delirium = \"The Raven:\""),
+            LangFile::default(),
+            LangFile::default(),
+            "english",
+            "unknown",
+        );
+        assert!(i.matches_any("x The Raven: boo", "log_delirium"));
+        assert!(!i.matches("x The Raven: boo", "log_delirium"));
+        assert!(!i.matches_any("nothing", "log_delirium"));
     }
 
     #[test]
