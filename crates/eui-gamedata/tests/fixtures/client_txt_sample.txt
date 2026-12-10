@@ -1,0 +1,125 @@
+#! Fixture for tests/client_log.rs. Lines starting with `#!` are comments, `#### POE1` / `#### POE2` switch the
+#! game version, `#> ...` states the expected result for the NEXT log line:
+#!   #> none
+#!   #> area id=<id> level=<n> tier=<s> act=<n|-> seed=<s> time=<yyyy/mm/dd hh:mm:ss>
+#!   #> login
+#!   #> name <text>
+#!   #> char level=<n> class=<s> [name=<s>]
+#!   #> chat ch=<channel|-> name=<s> text=<rest of line>
+#! A trailing `@char=NAME` on the expectation sets LogContext::character for that line.
+
+#### POE1
+
+#> none
+2024/05/01 19:18:50 391518921 cff94c0f [INFO Client 4308] Connecting to instance server at 172.65.219.20:6112
+#> login
+2024/05/01 19:18:55 391523062 cffb0719 [INFO Client 4308] Connected to na.login.pathofexile.com in 44ms.
+#> area id=1_1_1 level=1 tier=1 act=1 seed=1234567890 time="2024/05/01 19:20:11"
+2024/05/01 19:20:11 391598111 cffb0719 [INFO Client 4308] Generating level 1 area "1_1_1" with seed 1234567890
+#> name twilight strand
+2024/05/01 19:20:11 391598127 cff94c0f [DEBUG Client 4308] Set Source [Twilight Strand]
+#> none
+2024/05/01 19:20:12 391598890 cff94c0f [INFO Client 4308] : You have entered The Twilight Strand.
+#> area id=1_1_town level=1 tier=1 act=1 seed=777 time="2024/05/01 19:24:03"
+2024/05/01 19:24:03 391830118 cffb0719 [INFO Client 4308] Generating level 1 area "1_1_town" with seed 777
+#> none
+2024/05/01 19:24:04 391830300 cff94c0f [INFO Client 4308] : You have entered Lioneye's Watch.
+#> char name=Fooey level=2 class=witch
+2024/05/01 19:25:40 391925777 cff94c0f [INFO Client 4308] : Fooey (Witch) is now level 2
+#> char name=Fooey level=12 class=elementalist @char=Fooey
+2024/05/01 20:01:02 394000000 cff94c0f [INFO Client 4308] : Fooey (Elementalist) is now level 12
+#> none @char=Fooey
+2024/05/01 20:01:02 394000010 cff94c0f [INFO Client 4308] : Someone (Ranger) is now level 99
+#> char name=Foo2 level=91 class=elementalist
+2024/05/01 20:05:00 394300000 cff94c0f [INFO Client 4308] : Foo2 (Elementalist) is now level 91
+#> char level=94 class=deadeye @char=Fooey
+2024/05/01 20:10:00 394600000 cff94c0f [INFO Client 4308] : Fooey is a level 94 Deadeye in the Standard league.
+#> none
+2024/05/01 20:10:01 394600100 cff94c0f [INFO Client 4308] : Fooey has been slain.
+#> none
+2024/05/01 20:10:02 394600200 cff94c0f [INFO Client 4308] : Fooey has committed suicide.
+#> none
+2024/05/01 20:10:03 394600300 cff94c0f [INFO Client 4308] : You have killed 3,456 monsters.
+#> area id=MapWorldsPort level=83 tier=16 act=- seed=98765 time="2024/05/01 20:12:30"
+2024/05/01 20:12:30 394750000 cffb0719 [INFO Client 4308] Generating level 83 area "MapWorldsPort" with seed 98765
+#> area id=MapWorldsCrimsonTemple level=84 tier=17 act=- seed=4294967295 time="2024/05/01 20:20:00"
+2024/05/01 20:20:00 395000000 cffb0719 [INFO Client 4308] Generating level 84 area "MapWorldsCrimsonTemple" with seed 4294967295
+#> area id=MapUberBossShaper level=84 tier=17 act=- seed=5 time="2024/05/01 20:30:00"
+2024/05/01 20:30:00 395500000 cffb0719 [INFO Client 4308] Generating level 84 area "MapUberBossShaper" with seed 5
+#> area id=HideoutFelon level=68 tier=01 act=- seed=11 time="2024/05/01 20:40:00"
+2024/05/01 20:40:00 396000000 cffb0719 [INFO Client 4308] Generating level 68 area "HideoutFelon" with seed 11
+#> area id=MapAtziri level=75 tier=08 act=- seed=12 time="2024/05/01 20:41:00"
+2024/05/01 20:41:00 396060000 cffb0719 [INFO Client 4308] Generating level 75 area "MapAtziri" with seed 12
+#> area id=ExpeditionLogbook_Cemetery level=81 tier=14 act=- seed=13 time="2024/05/01 20:42:00"
+2024/05/01 20:42:00 396120000 cffb0719 [INFO Client 4308] Generating level 81 area "ExpeditionLogbook_Cemetery" with seed 13
+#> area id=2_10_9 level=67 tier=67 act=- seed=14 time="2024/05/01 20:43:00"
+2024/05/01 20:43:00 396180000 cffb0719 [INFO Client 4308] Generating level 67 area "2_10_9" with seed 14
+#> area id=1_2_2 level=13 tier=13 act=2 seed=15 time="2024/05/01 20:44:00"
+2024/05/01 20:44:00 396240000 cffb0719 [INFO Client 4308] Generating level 13 area "1_2_2" with seed 15
+#> area id=Labyrinth_airlock level=83 tier=16 act=- seed=16 time="2024/05/01 20:45:00"
+2024/05/01 20:45:00 396300000 cffb0719 [INFO Client 4308] Generating level 83 area "Labyrinth_airlock" with seed 16
+#> chat ch=# name=Fooey text=wtb divine
+2024/05/01 20:50:00 396600000 cff94c0f [INFO Client 4308] #Fooey: wtb divine
+#> chat ch=$ name=Trader_X text=hi, still selling?
+2024/05/01 20:50:10 396610000 cff94c0f [INFO Client 4308] $Trader_X: hi, still selling?
+#> chat ch=@From name=Whisperer text=hello there: ok
+2024/05/01 20:50:20 396620000 cff94c0f [INFO Client 4308] @From Whisperer: hello there: ok
+#> chat ch=@To name=Friend text=ty
+2024/05/01 20:50:30 396630000 cff94c0f [INFO Client 4308] @To Friend: ty
+#> chat ch=% name=Partymate text=inc
+2024/05/01 20:50:40 396640000 cff94c0f [INFO Client 4308] %Partymate: inc
+#> chat ch=& name=Guildie text=yo
+2024/05/01 20:50:50 396650000 cff94c0f [INFO Client 4308] &<The Guild> Guildie: yo
+#> chat ch=- name=Rog text=Welcome back, exile
+2024/05/01 20:51:00 396660000 cff94c0f [INFO Client 4308] Rog: Welcome back, exile.
+#> none
+2024/05/01 20:51:10 396670000 cff94c0f [INFO Client 4308] Strange Voice: Disgusting!
+#> none
+2024/05/01 20:51:20 396680000 cff94c0f [INFO Client 4308] Abnormal disconnect: An unexpected disconnection occurred.
+#> none
+2024/05/01 20:51:30 396690000 cff94c0f [DEBUG Client 4308] [SHADERS] Delay: 28ms
+#> none
+2024/05/01 20:51:40 396700000 cff94c0f [INFO Client 4308] [HIDEOUT] Spawning discoverable Hideout
+#> none
+2024/05/01 20:51:50 396710000 cff94c0f [INFO Client 4308] Tile hash: 123456 Doodad hash: 9876
+#> login
+2024/05/01 20:52:00 396720000 cff94c0f [INFO Client 4308] Account: ***** logged in
+
+#### POE2
+
+#> area id=g1_1 level=1 tier=1 act=1 seed=1001 time="2025/01/10 10:00:00"
+2025/01/10 10:00:00 100100100 cffb0719 [INFO Client 9001] Generating level 1 area "g1_1" with seed 1001
+#> area id=g1_town level=1 tier=1 act=1 seed=1002 time="2025/01/10 10:05:00"
+2025/01/10 10:05:00 100200200 cffb0719 [INFO Client 9001] Generating level 1 area "g1_town" with seed 1002
+#> area id=g2_4 level=18 tier=18 act=2 seed=1003 time="2025/01/10 11:00:00"
+2025/01/10 11:00:00 100300300 cffb0719 [INFO Client 9001] Generating level 18 area "g2_4" with seed 1003
+#> area id=c_g2_9_2 level=30 tier=30 act=- seed=1004 time="2025/01/10 11:30:00"
+2025/01/10 11:30:00 100400400 cffb0719 [INFO Client 9001] Generating level 30 area "c_g2_9_2_" with seed 1004
+#> area id=c_g3_16 level=45 tier=45 act=- seed=1005 time="2025/01/10 12:00:00"
+2025/01/10 12:00:00 100500500 cffb0719 [INFO Client 9001] Generating level 45 area "c_g3_16_" with seed 1005
+#> area id=MapAlpineRidge level=79 tier=15 act=- seed=1006 time="2025/01/10 13:00:00"
+2025/01/10 13:00:00 100600600 cffb0719 [INFO Client 9001] Generating level 79 area "MapAlpineRidge" with seed 1006
+#> area id=MapAbyss level=65 tier=01 act=- seed=1007 time="2025/01/10 13:10:00"
+2025/01/10 13:10:00 100700700 cffb0719 [INFO Client 9001] Generating level 65 area "MapAbyss" with seed 1007
+#> area id=MapSwampTower level=64 tier=64 act=- seed=1008 time="2025/01/10 13:20:00"
+2025/01/10 13:20:00 100800800 cffb0719 [INFO Client 9001] Generating level 64 area "MapSwampTower" with seed 1008
+#> area id=MapUberBoss_Xesht level=80 tier=16 act=- seed=1009 time="2025/01/10 13:30:00"
+2025/01/10 13:30:00 100900900 cffb0719 [INFO Client 9001] Generating level 80 area "MapUberBoss_Xesht" with seed 1009
+#> area id=MapHideoutLimestone_Claimable level=65 tier=01 act=- seed=1010 time="2025/01/10 13:40:00"
+2025/01/10 13:40:00 101000000 cffb0719 [INFO Client 9001] Generating level 65 area "MapHideoutLimestone_Claimable" with seed 1010
+#> area id=Hideout level=1 tier=1 act=- seed=1011 time="2025/01/10 13:50:00"
+2025/01/10 13:50:00 101100000 cffb0719 [INFO Client 9001] Generating level 1 area "Hideout" with seed 1011
+#> area id=ExpeditionArena level=82 tier=18 act=- seed=1012 time="2025/01/10 14:00:00"
+2025/01/10 14:00:00 101200000 cffb0719 [INFO Client 9001] Generating level 82 area "ExpeditionArena" with seed 1012
+#> area id=Sanctum_1 level=78 tier=14 act=- seed=1013 time="2025/01/10 14:10:00"
+2025/01/10 14:10:00 101300000 cffb0719 [INFO Client 9001] Generating level 78 area "Sanctum_1" with seed 1013
+#> none
+2025/01/10 14:10:05 101300500 cffb0719 [DEBUG Client 9001] Set Source [Sekhema Trial]
+#> char name=Ranger1 level=33 class=huntress
+2025/01/10 14:20:00 101400000 cff94c0f [INFO Client 9001] : Ranger1 (Huntress) is now level 33
+#> char level=70 class=lich @char=Spooky
+2025/01/10 14:30:00 101500000 cff94c0f [INFO Client 9001] : Spooky is a level 70 Lich in the Standard league.
+#> chat ch=# name=Exile text=anyone for a rush?
+2025/01/10 14:40:00 101600000 cff94c0f [INFO Client 9001] #Exile: anyone for a rush?
+#> login
+2025/01/10 09:59:00 100000000 cff94c0f [INFO Client 9001] Connected to eu.login.pathofexile2.com in 31ms.

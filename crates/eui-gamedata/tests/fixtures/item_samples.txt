@@ -1,0 +1,476 @@
+#! Item clipboard samples for tests/items.rs.
+#! `=== <id> | poe1|poe2` starts a sample, `#> key=value` lines state expected parsed fields (only listed
+#! keys are checked), everything else up to the next `===` is the clipboard text (as copied with Ctrl+Alt+C).
+
+=== poe1_rare_body_armour | poe1
+#> class=Body Armours
+#> rarity=Rare
+#> name=Doom Shell
+#> base=Astral Plate
+#> lvl_req=62
+#> str=144
+#> ilvl=84
+#> sockets=6
+#> quality=20
+#> attributes=_str
+#> unid=false
+Item Class: Body Armours
+Rarity: Rare
+Doom Shell
+Astral Plate
+--------
+Quality: +20% (augmented)
+Armour: 1329 (augmented)
+--------
+Requirements:
+Level: 62
+Str: 144
+--------
+Sockets: R-R-R-R-R-R
+--------
+Item Level: 84
+--------
+{ Prefix Modifier "Juggernaut's" (Tier: 1) — Defences }
++265(250-275) to Armour
+--------
+{ Suffix Modifier "of the Whale" (Tier: 1) — Life }
++82(80-89) to maximum Life
+
+=== poe1_magic_flask | poe1
+#> class=Life Flasks
+#> rarity=Magic
+#> name=Chemist's Divine Life Flask of Staunching
+#> base=Divine Life Flask
+#> lvl_req=60
+#> ilvl=84
+#> quality=20
+Item Class: Life Flasks
+Rarity: Magic
+Chemist's Divine Life Flask of Staunching
+--------
+Quality: +20% (augmented)
+Recovers 2000 (augmented) Life over 6.00 Seconds
+Consumes 15 of 60 Charges on use
+Currently has 60 Charges
+--------
+Requirements:
+Level: 60
+--------
+Item Level: 84
+--------
+{ Prefix Modifier "Chemist's" (Tier: 1) — Flask, Charges }
+40(35-40)% increased Charge Recovery
+--------
+{ Suffix Modifier "of Staunching" (Tier: 3) }
+Immunity to Bleeding during Effect
+
+=== poe1_unique_amulet | poe1
+#> class=Amulets
+#> rarity=Unique
+#> name=Atziri's Foible
+#> base=Paua Amulet
+#> lvl_req=30
+#> ilvl=83
+#> sockets=
+Item Class: Amulets
+Rarity: Unique
+Atziri's Foible
+Paua Amulet
+--------
+Requirements:
+Level: 30
+--------
+Item Level: 83
+--------
+{ Unique Modifier — Mana }
++55(40-60) to maximum Mana
+
+=== poe1_gem | poe1
+#> class=Skill Gems
+#> rarity=Gem
+#> name=Fireball
+#> base=
+#> lvl_req=70
+#> int=155
+#> quality=20
+Item Class: Skill Gems
+Rarity: Gem
+Fireball
+--------
+Fire, Spell, Projectile, AoE, Duration
+Level: 20 (Max)
+Cost: 25 Mana
+Quality: +20% (augmented)
+--------
+Requirements:
+Level: 70
+Int: 155
+--------
+Deals 100 Fire Damage
+
+=== poe1_currency_stack | poe1
+#> class=Stackable Currency
+#> rarity=Currency
+#> name=Divine Orb
+#> stack=12
+Item Class: Stackable Currency
+Rarity: Currency
+Divine Orb
+--------
+Stack Size: 12/10
+--------
+Randomises the numeric values of the random modifiers on an item
+Right click this item then left click a magic, rare or unique item to apply it.
+
+=== poe1_essence_big_stack | poe1
+#> class=Stackable Currency
+#> rarity=Currency
+#> name=Screaming Essence of Greed
+#> stack=1234
+Item Class: Stackable Currency
+Rarity: Currency
+Screaming Essence of Greed
+--------
+Stack Size: 1,234/9
+--------
+Upgrades a magic item to a rare item
+
+=== poe1_map | poe1
+#> class=Maps
+#> rarity=Rare
+#> name=Plague Reach
+#> base=Strand Map
+#> tier=16
+#> ilvl=83
+#> quality=20
+Item Class: Maps
+Rarity: Rare
+Plague Reach
+Strand Map
+--------
+Map Tier: 16
+Item Quantity: +80% (augmented)
+Item Rarity: +40% (augmented)
+Monster Pack Size: +30% (augmented)
+More Maps: +100% (augmented)
+Quality: +20% (augmented)
+--------
+Item Level: 83
+--------
+Monsters deal 40% extra Damage as Fire
+
+=== poe1_cluster_jewel | poe1
+#> class=Cluster Jewels
+#> rarity=Rare
+#> name=Havoc Gem
+#> base=Large Cluster Jewel
+#> enchant=15 to Strength
+#> lvl_req=68
+#> ilvl=84
+Item Class: Jewels
+Rarity: Rare
+Havoc Gem
+Large Cluster Jewel
+--------
+Requirements:
+Level: 68
+--------
+Item Level: 84
+--------
+Adds 8 Passive Skills (enchant)
+2 Added Passive Skills are Jewel Sockets (enchant)
+Added Small Passive Skills grant: +15 to Strength (enchant)
+--------
+Place into an allocated Large Jewel Socket on the Passive Skill Tree.
+
+=== poe1_timeless_jewel | poe1
+#> class=Jewels
+#> rarity=Unique
+#> name=Lethal Pride
+#> base=Timeless Jewel
+Item Class: Jewels
+Rarity: Unique
+Lethal Pride
+Timeless Jewel
+--------
+Limited to: 1 Historic
+Radius: Large
+--------
+Commanded leadership over 10000 warriors under Kaom
+Passives in radius are Conquered by the Karui
+
+=== poe1_divination_card | poe1
+#> class=Divination Cards
+#> rarity=other:Divination Card
+#> name=The Doctor
+#> stack=2
+Item Class: Divination Cards
+Rarity: Divination Card
+The Doctor
+--------
+Stack Size: 2/8
+--------
+Headhunter
+Leather Belt
+
+=== poe1_unidentified_boots | poe1
+#> class=Boots
+#> rarity=Rare
+#> name=Sorcerer Boots
+#> base=Sorcerer Boots
+#> unid=true
+#> lvl_req=56
+#> int=94
+#> sockets=4
+#> ilvl=79
+#> attributes=_int
+Item Class: Boots
+Rarity: Rare
+Sorcerer Boots
+--------
+Energy Shield: 40
+--------
+Requirements:
+Level: 56
+Intelligence: 94
+--------
+Sockets: B-B-B-B
+--------
+Item Level: 79
+--------
+Unidentified
+
+=== poe1_corrupted_ring | poe1
+#> class=Rings
+#> rarity=Rare
+#> name=Havoc Turn
+#> base=Diamond Ring
+#> corrupted=true
+#> mirrored=false
+#> sockets=
+#> lvl_req=80
+Item Class: Rings
+Rarity: Rare
+Havoc Turn
+Diamond Ring
+--------
+Requirements:
+Level: 80
+--------
+Item Level: 84
+--------
++27% to Cold Resistance
+--------
+Corrupted
+
+=== poe1_priced_belt | poe1
+#> class=Belts
+#> rarity=Unique
+#> name=Headhunter
+#> base=Leather Belt
+#> note=~b/o 150 divine
+#> price=150 divine
+Item Class: Belts
+Rarity: Unique
+Headhunter
+Leather Belt
+--------
+Requirements:
+Level: 40
+--------
+Item Level: 86
+--------
+Note: ~b/o 150 divine
+
+=== poe1_mirrored_sword | poe1
+#> class=One Hand Swords
+#> rarity=Unique
+#> name=Starforge
+#> base=Infernal Sword
+#> mirrored=true
+#> sockets=6
+#> str=122
+#> attributes=
+Item Class: One Hand Swords
+Rarity: Unique
+Starforge
+Infernal Sword
+--------
+Requirements:
+Level: 67
+Str: 122
+--------
+Sockets: R-R-R-R-R-R
+--------
+Mirrored
+
+=== poe1_normal_unmet_armour | poe1
+#> class=Body Armours
+#> rarity=Normal
+#> name=Vaal Regalia
+#> base=Vaal Regalia
+#> lvl_req=68
+#> int=194
+#> quality=10
+#> attributes=_int
+Item Class: Body Armours
+Rarity: Normal
+Superior Vaal Regalia
+--------
+Quality: +10% (augmented)
+Energy Shield: 392 (augmented)
+--------
+Requirements:
+Level: 68 (unmet)
+Int: 194 (unmet)
+--------
+Sockets: B-B-B-B-B-B
+
+=== poe1_heist_item | poe1
+#> class=Heist Brooches
+#> rarity=Rare
+#> name=Phantom Piece
+Item Class: Heist Brooches
+Rarity: Rare
+Phantom Piece
+Chronicler Brooch
+--------
+Item Level: 83
+
+=== poe2_rare_body_armour | poe2
+#> class=Body Armours
+#> rarity=Rare
+#> name=Dread Veil
+#> base=Abyssal Cuirass
+#> lvl_req=65
+#> str=93
+#> sockets=2
+#> ilvl=79
+#> quality=20
+#> attributes=_str
+Item Class: Body Armours
+Rarity: Rare
+Dread Veil
+Abyssal Cuirass
+--------
+Quality: +20% (augmented)
+Armour: 1000 (augmented)
+--------
+Requires: Level 65, 93 (augmented) Str
+--------
+Sockets: S S
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Stalwart" (Tier: 2) — Defences }
++120(110-130) to Armour
+
+=== poe2_hybrid_boots_normal | poe2
+#> class=Boots
+#> rarity=Normal
+#> name=Adherent Leggings
+#> base=Adherent Leggings
+#> attributes=_str_int
+#> lvl_req=33
+#> str=40
+#> int=40
+Item Class: Boots
+Rarity: Normal
+Adherent Leggings
+--------
+Armour: 34
+Energy Shield: 33
+Movement Speed: -3%
+--------
+Requires: Level 33, 40 Str, 40 Int
+--------
+Item Level: 33
+
+=== poe2_waystone | poe2
+#> class=Waystones
+#> rarity=Rare
+#> name=Torment Gate
+#> base=Waystone
+#> tier=15
+#> ilvl=79
+Item Class: Waystones
+Rarity: Rare
+Torment Gate
+Waystone (Tier 15)
+--------
+Waystone Tier: 15
+Waystone Drop Chance: +60% (augmented)
+Item Rarity: +40% (augmented)
+--------
+Item Level: 79
+--------
+Monsters have 30% increased Pack Size
+
+=== poe2_soul_core_stack | poe2
+#> class=Augment
+#> rarity=Currency
+#> name=Soul Core of Tacati
+#> stack=3
+Item Class: Augment
+Rarity: Currency
+Soul Core of Tacati
+--------
+Stack Size: 3/10
+--------
+Place into an empty Augment Socket in Armour to apply its effect.
+
+=== poe2_magic_ring_affixes | poe2
+#> class=Rings
+#> rarity=Magic
+#> name=Sapphire Ring of the Polar Bear
+#> base=Sapphire Ring
+#> ilvl=60
+#> attributes=
+Item Class: Rings
+Rarity: Magic
+Sapphire Ring of the Polar Bear
+--------
+Requires: Level 30
+--------
+Item Level: 60
+--------
+{ Suffix Modifier "of the Polar Bear" (Tier: 4) — Elemental, Cold, Resistance }
++22(21-25)% to Cold Resistance
+
+=== poe2_unidentified_helmet | poe2
+#> class=Helmets
+#> rarity=Rare
+#> name=Iron Hat
+#> unid=true
+#> base=Iron Hat
+Item Class: Helmets
+Rarity: Rare
+Iron Hat
+--------
+Requires: Level 20
+--------
+Item Level: 25
+--------
+Unidentified
+
+=== poe2_priced_mirrored_focus | poe2
+#> class=Foci
+#> rarity=Unique
+#> name=Rathpith Globe
+#> base=Sacred Focus
+#> mirrored=true
+#> note=~price 3 exalted
+#> price=3 exalted
+#> attributes=
+Item Class: Foci
+Rarity: Unique
+Rathpith Globe
+Sacred Focus
+--------
+Requires: Level 45, 100 Int
+--------
+Item Level: 80
+--------
+Mirrored
+--------
+Note: ~price 3 exalted
