@@ -407,7 +407,7 @@ fn classify_rarity(text: &str, i18n: &I18n) -> Rarity {
     } else if is("items_currency") {
         Rarity::Currency
     } else if i18n
-        .parts_of("items_gem")
+        .parts("items_gem")
         .iter()
         .any(|g| strutil::eq_ci(text.trim(), g))
     {
@@ -525,7 +525,7 @@ fn scan_lines(
             ("items_dex", &mut item.dex),
             ("items_int", &mut item.int),
         ] {
-            if i18n.parts_of(key).iter().any(|p| line.contains(p.as_str())) {
+            if i18n.parts(key).iter().any(|p| line.contains(p.as_str())) {
                 let v = strutil::replace_ci(
                     &strutil::replace_ci(strutil::after_colon(line), " (augmented)", "", 0),
                     " (unmet)",
@@ -589,7 +589,7 @@ fn scan_lines(
 /// PoE2 single-line requirements: `Requires: Level 65, 93 (augmented) Str, 54 Dex`.
 fn parse_requires(item: &mut ParsedItem, rest: &str, i18n: &I18n) {
     let word = |key: &str| -> Vec<String> {
-        i18n.parts_of(key)
+        i18n.parts(key)
             .iter()
             .map(|p| p.trim_end_matches(':').trim().to_lowercase())
             .collect()

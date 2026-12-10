@@ -251,7 +251,7 @@ fn feature_matching_through_the_line_view() {
     );
     assert!(i18n.matches(kills.raw, "log_killed"));
     // like `Log_Parse`: cut from the first pattern part, `Lang_Trim` the parts, keep the digits
-    let from = &kills.raw[kills.raw.find(i18n.parts_of("log_killed")[0].as_str()).unwrap()..];
+    let from = &kills.raw[kills.raw.find(i18n.parts("log_killed")[0].as_str()).unwrap()..];
     let digits: String = i18n
         .trim(from, "log_killed", "")
         .chars()
