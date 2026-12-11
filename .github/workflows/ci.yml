@@ -1,0 +1,47 @@
+# CI for Exile-UI-Rusty (ADR-0013). Runs the same three checks as `scripts/dev.sh check`.
+# Arch Linux x86_64 is the closest match to the CachyOS runtime target.
+name: CI
+
+on:
+  pull_request:
+    branches: [Beta, main]
+  push:
+    branches: [Beta]
+
+# A newer push to the same PR / branch cancels the superseded run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: "1"
+
+jobs:
+  check:
+    name: fmt, clippy, test
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 45
+    steps:
+      - name: Install system packages
+        run: >
+          pacman -Syu --noconfirm --needed
+          base-devel rust clang pkgconf wayland libxkbcommon pipewire dbus systemd-libs
+          tesseract tesseract-data-eng xorg-server-xvfb git
+
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
