@@ -15,7 +15,7 @@ if [[ "${1:-}" == "check" ]]; then
   set -- bash -c 'cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked'
 fi
 
-exec "$ENGINE" run --rm -i \
+exec "$ENGINE" run --rm -i --init \
   -v "$ROOT:/work:Z" \
   -v exile-ui-cargo-registry:/usr/local/cargo/registry \
   -v exile-ui-cargo-git:/usr/local/cargo/git \
